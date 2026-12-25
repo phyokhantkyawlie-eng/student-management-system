@@ -1,6 +1,10 @@
 package studentmanagement;
 
+import studentmanagement.dao.CourseDao;
+import studentmanagement.dao.EnrollmentDao;
 import studentmanagement.dao.StudentDao;
+import studentmanagement.service.CourseService;
+import studentmanagement.service.EnrollmentService;
 import studentmanagement.service.StudentService;
 import studentmanagement.ui.ConsoleMenu;
 import studentmanagement.util.Database;
@@ -31,8 +35,10 @@ public final class Main {
         }
 
         var students = new StudentService(new StudentDao(database));
+        var courses = new CourseService(new CourseDao(database));
+        var enrollments = new EnrollmentService(new EnrollmentDao(database));
         try (var input = new Scanner(System.in)) {
-            new ConsoleMenu(input, students).run();
+            new ConsoleMenu(input, students, courses, enrollments).run();
         }
     }
 }
