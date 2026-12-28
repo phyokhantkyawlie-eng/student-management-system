@@ -272,8 +272,8 @@ public final class ConsoleMenu {
                 };
                 System.out.println(message);
             }
-            case 1451 -> System.out.println("This course has enrollments and cannot be deleted.");
-            case 1452 -> System.out.println("Student or course ID not found. Check the IDs and try again.");
+            case 1217, 1451 -> System.out.println("This course has enrollments and cannot be deleted.");
+            case 1216, 1452 -> System.out.println("Student or course ID not found. Check the IDs and try again.");
             default -> System.out.printf("Database operation failed (SQL state %s, error %d).%n",
                     error.getSQLState(), error.getErrorCode());
         }
