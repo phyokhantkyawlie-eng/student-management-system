@@ -2,6 +2,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -16,7 +17,16 @@ public class Main {
             System.out.println(student);
         }
 
-        int searchId = 102;
+        System.out.print("\nEnter a student ID to search for: ");
+        int searchId;
+        try (Scanner scanner = new Scanner(System.in)) {
+            if (!scanner.hasNextInt()) {
+                System.out.println("Please enter a whole number for the student ID.");
+                return;
+            }
+            searchId = scanner.nextInt();
+        }
+
         Student found = findStudentById(students, searchId);
         if (found != null) {
             System.out.println("\nFound student: " + found);
